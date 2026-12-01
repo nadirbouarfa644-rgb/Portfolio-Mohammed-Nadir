@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Nadir Bouarfa – AI & Software Engineering Student</title>
+<meta name="description" content="Software engineering student in Marrakech, specializing in artificial intelligence. Looking for an internship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1340; --paper:#f6f4ff; --white:#fff;
+  --blue:#2f5bff; --coral:#ff5a5f; --sun:#ffc93c; --mint:#19c8a4; --violet:#7a4dff;
+  --radius:22px;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:28px}
+section{padding:72px 0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(246,244,255,.92);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:var(--display);font-weight:700;text-decoration:none;font-size:1.2rem}
+nav ul{display:flex;gap:22px;list-style:none;padding:0}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:hover{color:var(--blue)}
+
+/* hero */
+.hero{padding:56px 0 80px}
+.hero h1{font-size:clamp(3rem,10vw,7rem);font-weight:700}
+.hero h1 .c1{color:var(--blue)} .hero h1 .c2{color:var(--coral)} .hero h1 .c3{color:var(--violet)}
+.hero p{max-width:620px;margin:28px 0 32px;font-size:1.2rem}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn.primary{background:var(--ink);color:var(--white)}
+.btn.ghost{background:transparent}
+.btn:hover{transform:translateY(-3px)}
+.blobs{display:flex;gap:12px;margin-top:48px;flex-wrap:wrap}
+.blob{height:18px;border-radius:999px}
+.blob:nth-child(1){width:140px;background:var(--blue)}
+.blob:nth-child(2){width:70px;background:var(--coral)}
+.blob:nth-child(3){width:100px;background:var(--sun)}
+.blob:nth-child(4){width:40px;background:var(--mint)}
+.blob:nth-child(5){width:90px;background:var(--violet)}
+
+/* about */
+.about{background:var(--ink);color:var(--white)}
+.about .grid{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:start}
+.facts{display:grid;gap:12px}
+.fact{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:16px 20px}
+.fact b{display:block;font-family:var(--display);font-size:1.3rem}
+.fact:nth-child(1){background:var(--sun)} .fact:nth-child(2){background:var(--mint)} .fact:nth-child(3){background:var(--coral);color:var(--white)}
+
+/* skills */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:inherit;font-weight:500;padding:10px 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:10px 20px;border-radius:999px;font-weight:700;color:var(--ink)}
+.chip[data-g="web"]{background:var(--sun)}
+.chip[data-g="ai"]{background:var(--violet);color:var(--white)}
+.chip[data-g="code"]{background:var(--mint)}
+.chip[data-g="systems"]{background:var(--coral);color:var(--white)}
+.chip[hidden]{display:none}
+.soft{margin-top:28px}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.cert{background:var(--white);border-radius:var(--radius);padding:22px;border-left:8px solid var(--blue)}
+.cert:nth-child(4n+2){border-color:var(--coral)} .cert:nth-child(4n+3){border-color:var(--sun)} .cert:nth-child(4n){border-color:var(--mint)}
+.cert b{font-family:var(--display);font-size:1.15rem;display:block}
+.cert span{font-size:.95rem;opacity:.75}
+
+/* timeline */
+.timeline{list-style:none;padding:0;border-left:4px solid var(--ink);margin-left:8px}
+.timeline li{position:relative;padding:0 0 32px 32px}
+.timeline li::before{content:"";position:absolute;left:-12px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--blue);border:4px solid var(--paper)}
+.timeline li.now::before{background:var(--coral)}
+.timeline h3{font-size:1.4rem}
+.timeline small{font-weight:700;color:var(--blue)}
+
+/* languages */
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.lang{background:var(--white);border-radius:var(--radius);padding:20px}
+.lang b{font-family:var(--display);font-size:1.3rem}
+.dots{display:flex;gap:6px;margin:10px 0 6px}
+.dots i{width:22px;height:10px;border-radius:99px;background:#dcd6f5}
+.dots i.on{background:var(--violet)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.project{border-radius:var(--radius);padding:28px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+.project:nth-child(1){background:var(--blue);color:var(--white)}
+.project:nth-child(2){background:var(--sun)}
+.project:nth-child(3){background:var(--mint)}
+.project h3{font-size:1.6rem;margin-bottom:8px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tags span{border:2px solid currentColor;border-radius:99px;padding:2px 12px;font-size:.9rem;font-weight:500}
+
+/* contact */
+.contact{background:var(--coral);color:var(--white);text-align:center}
+.contact h2{font-size:clamp(2.4rem,7vw,5rem)}
+.contact .btn{border-color:var(--white);color:var(--white);margin:6px}
+.contact .btn.primary{background:var(--white);color:var(--ink)}
+footer{padding:28px 0;text-align:center;font-size:.95rem}
+
+@media (max-width:760px){
+  nav ul{display:none}
+  .about .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Mohammed Nadir Bouarfa</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>I build<br><span class="c1">software</span> and<br><span class="c2">smart</span> <span class="c3">systems.</span></h1>
+    <p>Software engineering student in Marrakech, training to become an AI engineer. I build websites and apps, and I'm looking for an internship to grow my technical and professional skills.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn ghost" href="#contact">Contact me</a>
+    </div>
+    <div class="blobs" aria-hidden="true"><span class="blob"></span><span class="blob"></span><span class="blob"></span><span class="blob"></span><span class="blob"></span></div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a Moroccan student in my third year of an engineering degree in computer science, based in Marrakech. I'm specializing in artificial intelligence, software development and emerging technologies.</p>
+      <p class="soft">I'm comfortable with software development and web development, I learn fast, and I like working in a team. I want to join a company where I can put these skills to work and keep improving them.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>3rd year</b>of 5 in engineering studies</div>
+      <div class="fact"><b>Marrakech</b>Morocco</div>
+      <div class="fact"><b>Goal</b>AI engineer</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="filters" role="group" aria-label="Filter skills">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="web">Web</button>
+      <button aria-pressed="false" data-f="ai">AI</button>
+      <button aria-pressed="false" data-f="code">Programming</button>
+      <button aria-pressed="false" data-f="systems">Systems and data</button>
+    </div>
+    <div class="chips">
+      <span class="chip" data-g="web">HTML</span>
+      <span class="chip" data-g="web">CSS</span>
+      <span class="chip" data-g="web">JavaScript</span>
+      <span class="chip" data-g="web">PHP</span>
+      <span class="chip" data-g="ai">Machine learning</span>
+      <span class="chip" data-g="ai">Deep learning</span>
+      <span class="chip" data-g="ai">Fundamentals of AI</span>
+      <span class="chip" data-g="code">C++ (OOP)</span>
+      <span class="chip" data-g="code">Python</span>
+      <span class="chip" data-g="code">Compilation</span>
+      <span class="chip" data-g="systems">SQL</span>
+      <span class="chip" data-g="systems">Unix / Linux</span>
+      <span class="chip" data-g="systems">Information systems design</span>
+    </div>
+    <p class="soft"><b>Also:</b> software development, teamwork, motivation, fast learning.</p>
+  </div>
+</section>
+
+<section id="certifications" style="background:var(--white)">
+  <div class="wrap">
+    <h2>Certifications</h2>
+    <div class="certs">
+      <div class="cert"><b>Arduino</b><span>Coursera</span></div>
+      <div class="cert"><b>Internet of Things (IoT)</b><span>Coursera</span></div>
+      <div class="cert"><b>Python</b><span>Certificate</span></div>
+      <div class="cert"><b>C++</b><span>Certificate</span></div>
+      <div class="cert"><b>JavaScript</b><span>Certificate</span></div>
+      <div class="cert"><b>HTML</b><span>Certificate</span></div>
+      <div class="cert"><b>CSS</b><span>Certificate</span></div>
+      <div class="cert"><b>Linux</b><span>Certificate</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <ol class="timeline">
+      <li>
+        <small>2023 – 2024</small>
+        <h3>Baccalaureate</h3>
+        <p>Morocco</p>
+      </li>
+      <li>
+        <small>2 years</small>
+        <h3>Preparatory classes for engineering school</h3>
+        <p>Two years of preparation for engineering studies.</p>
+      </li>
+      <li class="now">
+        <small>In progress, 3rd year</small>
+        <h3>Engineering degree in computer science</h3>
+        <p>Specialization in artificial intelligence. Two more years to go.</p>
+      </li>
+    </ol>
+
+    <h2 style="margin-top:48px">Languages</h2>
+    <div class="langs">
+      <div class="lang"><b>Arabic</b><div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>Native</div>
+      <div class="lang"><b>English</b><div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>Intermediate</div>
+      <div class="lang"><b>French</b><div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>Intermediate</div>
+      <div class="lang"><b>Spanish</b><div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>Beginner</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--white)">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projects" style="grid-template-columns:minmax(0,640px)">
+      <article class="project">
+        <div>
+          <h3>Linear Regression Playground</h3>
+          <p>An interactive page where you click to add points and watch the line of best fit, its equation and the R² score update live. Built to understand how simple linear regression works.</p>
+          <div class="tags"><span>JavaScript</span><span>Machine learning</span><span>HTML</span><span>CSS</span></div>
+        </div>
+        <p style="margin-top:20px"><a href="https://nadirbouarfa644-rgb.github.io/ml-regression-playground/"><b>Live demo</b></a> &nbsp;|&nbsp; <a href="https://github.com/nadirbouarfa644-rgb/ml-regression-playground"><b>View on GitHub</b></a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p style="margin-bottom:28px">I'm looking for an internship in software development or AI.</p>
+    <a class="btn primary" href="mailto:nadirbouarfa644@gmail.com">nadirbouarfa644@gmail.com</a>
+    <a class="btn" href="tel:+212777185413">+212 777 18 54 13</a>
+    <a class="btn" href="https://github.com/nadirbouarfa644-rgb">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/mohammed-nadir-bouarfa-875081449">LinkedIn</a>
+  </div>
+</section>
+
+<footer>© <span id="year">2026</span> Mohammed Nadir Bouarfa. Marrakech, Morocco.</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+const buttons = document.querySelectorAll(".filters button");
+const chips = document.querySelectorAll(".chip");
+buttons.forEach(b => b.addEventListener("click", () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  chips.forEach(c => { c.hidden = b.dataset.f !== "all" && c.dataset.g !== b.dataset.f; });
+}));
+</script>
+</body>
+</html>
